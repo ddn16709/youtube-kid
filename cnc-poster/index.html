@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ماكنة CNC — الأجزاء ووظائفها</title>
+<style>
+@font-face{font-family:Cairo;font-weight:700;src:url(fonts/cairo-arabic-700-normal.woff2),url(fonts/cairo-latin-700-normal.woff2)}
+@font-face{font-family:Cairo;font-weight:900;src:url(fonts/cairo-arabic-900-normal.woff2)}
+@font-face{font-family:CairoL;font-weight:900;src:url(fonts/cairo-latin-900-normal.woff2)}
+@font-face{font-family:CairoL;font-weight:700;src:url(fonts/cairo-latin-700-normal.woff2)}
+@font-face{font-family:Tajawal;font-weight:400;src:url(fonts/tajawal-arabic-400-normal.woff2)}
+@font-face{font-family:Tajawal;font-weight:500;src:url(fonts/tajawal-arabic-500-normal.woff2)}
+@font-face{font-family:Tajawal;font-weight:700;src:url(fonts/tajawal-arabic-700-normal.woff2)}
+@font-face{font-family:TajawalL;font-weight:400;src:url(fonts/tajawal-latin-400-normal.woff2)}
+@font-face{font-family:TajawalL;font-weight:500;src:url(fonts/tajawal-latin-500-normal.woff2)}
+@font-face{font-family:TajawalL;font-weight:700;src:url(fonts/tajawal-latin-700-normal.woff2)}
+
+@page{size:594mm 841mm;margin:0}
+:root{
+  --navy:#0e1a2b; --navy2:#16263d; --ink:#1b2636; --muted:#52627a;
+  --orange:#ff7a1a; --teal:#18b3a4; --paper:#f3f5f8; --card:#ffffff; --line:#dde3ec;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:2245px;height:3179px}
+body{font-family:TajawalL,Tajawal,sans-serif;color:var(--ink);background:var(--paper);overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.poster{width:2245px;height:3179px;position:relative;display:flex;flex-direction:column}
+svg text{direction:ltr;unicode-bidi:bidi-override}
+.nw{white-space:nowrap}
+.en{font-family:TajawalL,sans-serif;direction:ltr;unicode-bidi:isolate}
+h1,h2,h3{font-family:CairoL,Cairo,sans-serif}
+
+/* ---------- header ---------- */
+header{flex-shrink:0;background:var(--navy);color:#fff;padding:70px 120px 70px;position:relative;overflow:hidden}
+header::before{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.045) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.045) 2px,transparent 2px);
+  background-size:70px 70px}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;background:repeating-linear-gradient(-45deg,var(--orange) 0 40px,var(--navy) 40px 80px)}
+.hwrap{position:relative;display:grid;grid-template-columns:1fr 640px;gap:80px;align-items:center}
+.kicker{display:inline-block;font-family:Cairo;font-weight:700;font-size:34px;color:var(--navy);background:var(--orange);padding:4px 28px;border-radius:12px;margin-bottom:14px}
+h1{font-weight:900;font-size:170px;line-height:1.05;letter-spacing:-1px}
+h1 .cnc{color:var(--orange);font-family:CairoL;font-size:195px}
+.sub{font-family:Cairo;font-weight:700;font-size:56px;line-height:1.35;color:#cfd8e6;margin-top:6px}
+.sub .en{color:var(--teal);font-size:44px;font-family:CairoL}
+.intro{margin-top:30px;font-size:36px;line-height:1.7;color:#e6ecf4;max-width:1200px}
+.intro b{color:#fff;font-weight:700}
+.facts{display:flex;gap:24px;margin-top:32px}
+.fact{background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.14);border-radius:24px;padding:14px 28px;flex:1}
+.fact .n{font-family:CairoL,Cairo;font-weight:900;font-size:54px;color:var(--orange);line-height:1.1}
+.fact .t{font-size:30px;color:#cfd8e6;margin-top:6px}
+
+.machine{background:#fff;border-radius:36px;padding:24px 24px 20px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.machine svg{width:100%;height:auto;display:block}
+.machine .cap{display:flex;justify-content:center;gap:22px;margin-top:8px}
+.ax{white-space:nowrap;font-size:25px;color:var(--ink);background:var(--paper);border-radius:14px;padding:8px 18px}
+.ax b{font-family:CairoL;font-weight:900;margin-left:8px}
+.ax.x b{color:#e2463b}.ax.y b{color:#1f9d55}.ax.z b{color:#2c6be0}
+
+/* ---------- parts ---------- */
+main{padding:50px 120px 0;flex:1}
+.shead{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:30px}
+h2{font-weight:900;font-size:84px;line-height:1.1;color:var(--navy)}
+h2 span{color:var(--orange)}
+.shead p{font-size:36px;color:var(--muted);padding-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:34px 36px}
+.card{background:var(--card);border-radius:32px;overflow:hidden;border:2px solid var(--line);box-shadow:0 10px 30px rgba(14,26,43,.06);display:flex;flex-direction:column}
+.pic{height:190px;background:linear-gradient(180deg,#eef2f7,#e3e9f1);position:relative;display:flex;align-items:center;justify-content:center}
+.pic svg{height:176px;width:auto}
+.num{position:absolute;top:16px;right:16px;width:60px;height:60px;border-radius:50%;background:var(--navy);color:#fff;font-family:CairoL;font-weight:900;font-size:34px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 6px rgba(255,122,26,.9)}
+.body{padding:18px 28px 24px}
+h3{font-family:Cairo;font-weight:900;font-size:40px;line-height:1.25;color:var(--navy)}
+.card .enname{display:block;font-family:TajawalL;font-weight:700;font-size:23px;white-space:nowrap;color:var(--teal);margin:0 0 8px;direction:ltr;text-align:right}
+.card p{font-size:27px;line-height:1.5;color:#3a475a}
+
+/* ---------- how it works ---------- */
+.lower{display:grid;grid-template-columns:1.6fr 1fr;gap:36px;margin-top:36px}
+.panel{background:var(--navy);color:#fff;border-radius:36px;padding:32px 44px 36px}
+.panel h2{color:#fff;font-size:56px;margin-bottom:22px}
+.steps{display:flex;align-items:stretch;gap:0}
+.step{flex:1;text-align:center;position:relative}
+.step .ic{width:96px;height:96px;margin:0 auto 12px;border-radius:30px;background:rgba(255,255,255,.08);border:3px solid var(--orange);display:flex;align-items:center;justify-content:center}
+.step .ic svg{width:62px;height:62px}
+.step .st{font-family:Cairo;font-weight:900;font-size:33px;line-height:1.3}.step .st .en{white-space:nowrap}
+.step .st .en{color:var(--orange);font-family:CairoL}
+.step .sd{font-size:24px;color:#c8d2e0;line-height:1.45;margin-top:6px;padding:0 10px}
+.arrow{align-self:flex-start;margin-top:26px;color:var(--orange);font-size:50px;font-weight:900;font-family:CairoL;padding:0 4px}
+.uses{background:#fff;border:2px solid var(--line);border-radius:36px;padding:32px 40px}
+.uses h2{font-size:56px;margin-bottom:22px}
+.chips{display:flex;flex-wrap:wrap;gap:16px}
+.chip{font-size:27px;font-weight:500;background:var(--paper);border:2px solid var(--line);border-radius:999px;padding:8px 22px}
+.chip.o{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:700}
+
+footer{margin:30px 120px 0;padding:18px 0 30px;border-top:3px solid var(--line);display:flex;justify-content:space-between;font-size:28px;color:var(--muted)}
+footer b{color:var(--navy)}
+</style>
+</head>
+<body>
+<!-- shared gradients -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gM" x1="0" x2="1"><stop offset="0" stop-color="#8a97a8"/><stop offset=".35" stop-color="#e9eef4"/><stop offset=".6" stop-color="#b7c2cf"/><stop offset="1" stop-color="#6f7c8e"/></linearGradient>
+    <linearGradient id="gMv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef2f6"/><stop offset=".5" stop-color="#b3bfcc"/><stop offset="1" stop-color="#7a8798"/></linearGradient>
+    <linearGradient id="gD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4a62"/><stop offset="1" stop-color="#1c2738"/></linearGradient>
+    <linearGradient id="gO" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a4a"/><stop offset="1" stop-color="#e8620a"/></linearGradient>
+    <linearGradient id="gS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f3a63"/><stop offset="1" stop-color="#071d33"/></linearGradient>
+    <linearGradient id="gW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fd0f0"/><stop offset="1" stop-color="#1f86c9"/></linearGradient>
+    <pattern id="thr" width="10" height="24" patternUnits="userSpaceOnUse"><rect width="10" height="24" fill="url(#gMv)"/><path d="M0 24 L10 0" stroke="#6b7889" stroke-width="2.5"/></pattern>
+  </defs>
+</svg>
+
+<div class="poster">
+<header>
+  <div class="hwrap">
+    <div>
+      <span class="kicker">تكنولوجيا التصنيع الحديث</span>
+      <h1>ماكنة <span class="cnc">CNC</span></h1>
+      <div class="sub">التحكم الرقمي بالحاسوب<br><span class="en">Computer Numerical Control</span></div>
+      <p class="intro">
+        <b>شنو هي؟</b> ماكنة تشغيل يتحكم بحركتها <b>حاسوب</b> بدل اليد. المصمم يرسم القطعة على الكمبيوتر، ويتحول الرسم إلى برنامج أوامر اسمه
+        <b class="en">G-code</b>، فتقرأه الماكنة وتحرّك أداة القطع على المحاور الثلاثة لتقطع وتشكّل <b>المعادن والخشب والبلاستك</b> بدقة تصل إلى <b class="en">±0.01 mm</b> ونفس النتيجة كل مرة.
+      </p>
+    </div>
+
+    <!-- small machine illustration -->
+    <div class="machine">
+      <svg viewBox="0 0 640 560" role="img" aria-label="رسم توضيحي لماكنة تفريز CNC">
+        <ellipse cx="330" cy="528" rx="270" ry="18" fill="#000" opacity=".12"/>
+        <!-- control panel on arm -->
+        <rect x="88" y="300" width="10" height="210" fill="#55657c"/>
+        <rect x="70" y="502" width="46" height="14" rx="4" fill="#3d4b60"/>
+        <rect x="22" y="150" width="140" height="170" rx="14" fill="url(#gD)"/>
+        <rect x="34" y="162" width="116" height="78" rx="6" fill="url(#gS)"/>
+        <g stroke="#4ee08a" stroke-width="4" stroke-linecap="round"><path d="M44 178h50M44 192h76M44 206h38M44 220h62"/></g>
+        <g fill="#8a97a8"><rect x="36" y="250" width="20" height="14" rx="3"/><rect x="62" y="250" width="20" height="14" rx="3"/><rect x="88" y="250" width="20" height="14" rx="3"/><rect x="36" y="270" width="20" height="14" rx="3"/><rect x="62" y="270" width="20" height="14" rx="3"/><rect x="88" y="270" width="20" height="14" rx="3"/></g>
+        <circle cx="134" cy="268" r="14" fill="#e2463b" stroke="#ffd23f" stroke-width="4"/>
+        <circle cx="134" cy="300" r="10" fill="#b7c2cf"/>
+        <!-- base -->
+        <path d="M150 430h400l20 20v62H130v-62z" fill="#3d4b60"/>
+        <rect x="130" y="496" width="440" height="16" fill="#2c3a50"/>
+        <!-- column -->
+        <rect x="430" y="60" width="120" height="372" fill="url(#gD)"/>
+        <rect x="446" y="70" width="10" height="360" fill="url(#gM)" opacity=".8"/>
+        <rect x="524" y="70" width="10" height="360" fill="url(#gM)" opacity=".8"/>
+        <!-- saddle + table -->
+        <rect x="200" y="398" width="240" height="32" fill="#56677f"/>
+        <rect x="160" y="362" width="320" height="36" rx="4" fill="url(#gMv)"/>
+        <g stroke="#7a8798" stroke-width="4"><path d="M170 370h300M170 380h300M170 390h300"/></g>
+        <!-- vise + workpiece -->
+        <rect x="232" y="336" width="150" height="26" rx="3" fill="#2f6fb0"/>
+        <rect x="262" y="300" width="88" height="40" fill="url(#gO)"/>
+        <rect x="236" y="306" width="26" height="34" fill="#2f6fb0"/><rect x="350" y="306" width="26" height="34" fill="#2f6fb0"/>
+        <!-- head -->
+        <path d="M250 110h190v120H250z" fill="url(#gO)"/>
+        <rect x="250" y="110" width="190" height="18" fill="#ffb07a" opacity=".6"/>
+        <rect x="282" y="62" width="74" height="48" rx="6" fill="url(#gD)"/>
+        <g stroke="#55657c" stroke-width="3"><path d="M292 70v32M302 70v32M312 70v32M322 70v32M332 70v32M342 70v32"/></g>
+        <!-- spindle + tool -->
+        <rect x="296" y="230" width="46" height="38" fill="url(#gM)"/>
+        <path d="M300 268h38l-8 14h-22z" fill="#6f7c8e"/>
+        <rect x="313" y="282" width="12" height="18" fill="url(#gM)"/>
+        <!-- axis arrows -->
+        <g stroke-width="7" stroke-linecap="round" fill="none">
+          <path d="M190 470h170" stroke="#e2463b"/><path d="M190 470l18-12M190 470l18 12M360 470l-18-12M360 470l-18 12" stroke="#e2463b"/>
+          <path d="M600 470l-40-36" stroke="#1f9d55"/><path d="M600 470l-4-20M600 470l-20-4M560 434l20 4M560 434l4 20" stroke="#1f9d55"/>
+          <path d="M590 130v150" stroke="#2c6be0"/><path d="M590 130l-12 18M590 130l12 18M590 280l-12-18M590 280l12-18" stroke="#2c6be0"/>
+        </g>
+        <g font-family="CairoL" font-weight="900" font-size="34">
+          <text x="268" y="456" fill="#e2463b" text-anchor="middle">X</text>
+          <text x="618" y="432" fill="#1f9d55">Y</text>
+          <text x="616" y="215" fill="#2c6be0">Z</text>
+        </g>
+        <!-- callouts -->
+        <g font-family="CairoL" font-weight="900" font-size="22" text-anchor="middle">
+          <g stroke="#0e1a2b" stroke-width="2.5" fill="none"><path d="M92 150V112"/><path d="M342 246h48v-40"/><path d="M325 296h-80v-60"/><path d="M466 380h40"/><path d="M200 448v-40"/><path d="M232 350h-50"/><path d="M490 60v-30"/></g>
+          <g fill="#0e1a2b"><circle cx="92" cy="96" r="18"/><circle cx="390" cy="190" r="18"/><circle cx="245" cy="220" r="18"/><circle cx="522" cy="380" r="18"/><circle cx="200" cy="408" r="18" /><circle cx="166" cy="350" r="18"/><circle cx="490" cy="24" r="18"/></g>
+          <g fill="#fff"><text x="92" y="104">2</text><text x="390" y="198">3</text><text x="245" y="228">4</text><text x="522" y="388">5</text><text x="200" y="416">9</text><text x="166" y="358">12</text><text x="490" y="32">8</text></g>
+        </g>
+      </svg>
+      <div class="cap">
+        <span class="ax x"><b class="en">X</b>يمين – يسار</span>
+        <span class="ax y"><b class="en">Y</b>أمام – خلف</span>
+        <span class="ax z"><b class="en">Z</b>أعلى – أسفل</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="shead">
+    <h2>أجزاء الماكنة <span>وشنو وظيفة كل جزء</span></h2>
+    <p>الأرقام مطابقة للرسم بالأعلى</p>
+  </div>
+
+  <div class="grid">
+    <!-- 1 MCU -->
+    <article class="card"><div class="pic"><span class="num">1</span>
+      <svg viewBox="0 0 300 220"><rect x="36" y="30" width="228" height="160" rx="12" fill="#1f7a4d"/><rect x="36" y="30" width="228" height="160" rx="12" fill="none" stroke="#155a38" stroke-width="4"/>
+        <g stroke="#7fe0a8" stroke-width="3" fill="none" opacity=".75"><path d="M60 60h40v30M60 160h50l20-20M240 60h-40l-14 14M240 160h-40v-24M150 40v24M150 180v-24"/></g>
+        <rect x="112" y="72" width="76" height="76" rx="6" fill="#18212e"/><rect x="128" y="88" width="44" height="44" rx="4" fill="#3a4a62"/>
+        <g stroke="#c9d2dc" stroke-width="4"><path d="M120 72v-10M134 72v-10M148 72v-10M162 72v-10M176 72v-10M120 158v-10M134 158v-10M148 158v-10M162 158v-10M176 158v-10M112 80h-10M112 94h-10M112 108h-10M112 122h-10M112 136h-10M198 80h-10M198 94h-10M198 108h-10M198 122h-10M198 136h-10"/></g>
+        <rect x="56" y="104" width="36" height="22" rx="3" fill="#18212e"/><rect x="210" y="100" width="34" height="30" rx="3" fill="#18212e"/>
+        <circle cx="62" cy="50" r="7" fill="#c9d2dc"/><circle cx="238" cy="50" r="7" fill="#c9d2dc"/><circle cx="62" cy="170" r="7" fill="#c9d2dc"/><circle cx="238" cy="170" r="7" fill="#c9d2dc"/>
+        <text x="150" y="116" fill="#ff9a4a" font-family="CairoL" font-weight="900" font-size="20" text-anchor="middle">MCU</text></svg></div>
+      <div class="body"><h3>وحدة التحكم</h3><span class="enname">Machine Control Unit (MCU)</span>
+      <p>عقل الماكنة؛ حاسوب يقرأ برنامج <span class="nw">G-code</span> ويحوّله إلى إشارات كهربائية تحرّك المحركات وتشغّل عمود الدوران.</p></div></article>
+
+    <!-- 2 Control panel -->
+    <article class="card"><div class="pic"><span class="num">2</span>
+      <svg viewBox="0 0 300 220"><rect x="26" y="18" width="248" height="186" rx="16" fill="url(#gD)"/>
+        <rect x="40" y="32" width="150" height="100" rx="6" fill="url(#gS)"/>
+        <g font-family="monospace" font-size="13" fill="#4ee08a"><text x="50" y="54">G00 X0 Y0 Z5</text><text x="50" y="74">S8000 M03</text><text x="50" y="94">G01 Z-2 F300</text><text x="50" y="114">X60 Y40</text></g>
+        <g fill="#8a97a8"><rect x="202" y="34" width="28" height="18" rx="3"/><rect x="236" y="34" width="28" height="18" rx="3"/><rect x="202" y="58" width="28" height="18" rx="3"/><rect x="236" y="58" width="28" height="18" rx="3"/><rect x="202" y="82" width="28" height="18" rx="3"/><rect x="236" y="82" width="28" height="18" rx="3"/><rect x="202" y="106" width="28" height="18" rx="3" fill="#18b3a4"/><rect x="236" y="106" width="28" height="18" rx="3" fill="#ff7a1a"/></g>
+        <g fill="#55657c"><rect x="40" y="146" width="22" height="16" rx="3"/><rect x="68" y="146" width="22" height="16" rx="3"/><rect x="96" y="146" width="22" height="16" rx="3"/><rect x="124" y="146" width="22" height="16" rx="3"/><rect x="40" y="170" width="22" height="16" rx="3"/><rect x="68" y="170" width="22" height="16" rx="3"/><rect x="96" y="170" width="22" height="16" rx="3"/><rect x="124" y="170" width="22" height="16" rx="3"/></g>
+        <circle cx="190" cy="166" r="24" fill="url(#gM)"/><circle cx="190" cy="166" r="8" fill="#3a4a62"/><circle cx="204" cy="156" r="4" fill="#3a4a62"/>
+        <circle cx="246" cy="166" r="20" fill="#e2463b" stroke="#ffd23f" stroke-width="6"/></svg></div>
+      <div class="body"><h3>لوحة التشغيل</h3><span class="enname">Control Panel / HMI</span>
+      <p>واجهة المشغّل: شاشة تعرض البرنامج والإحداثيات، أزرار لإدخال الأوامر، عجلة يدوية (MPG) وزر أحمر لإيقاف الطوارئ.</p></div></article>
+
+    <!-- 3 Spindle -->
+    <article class="card"><div class="pic"><span class="num">3</span>
+      <svg viewBox="0 0 300 220"><rect x="104" y="8" width="92" height="62" rx="8" fill="url(#gD)"/>
+        <g stroke="#55657c" stroke-width="4"><path d="M116 16v46M128 16v46M140 16v46M152 16v46M164 16v46M176 16v46M188 16v46"/></g>
+        <rect x="114" y="70" width="72" height="84" fill="url(#gM)"/><rect x="108" y="140" width="84" height="16" rx="3" fill="#6f7c8e"/>
+        <path d="M122 156h56l-12 22h-32z" fill="url(#gM)"/><rect x="140" y="178" width="20" height="8" fill="#6f7c8e"/>
+        <rect x="143" y="186" width="14" height="28" fill="url(#gMv)"/><g stroke="#6b7889" stroke-width="2.5"><path d="M143 194l14-6M143 202l14-6M143 210l14-6"/></g>
+        <g fill="none" stroke="#ff7a1a" stroke-width="5" stroke-linecap="round"><path d="M88 112a62 18 0 0 0 124 0"/></g><path d="M212 112l-14-4 8 14z" fill="#ff7a1a"/>
+        <text x="236" y="104" font-family="CairoL" font-weight="900" font-size="18" fill="#0e1a2b">RPM</text></svg></div>
+      <div class="body"><h3>عمود الدوران</h3><span class="enname">Spindle</span>
+      <p>يمسك أداة القطع ويدوّرها بسرعات عالية تصل إلى آلاف الدورات بالدقيقة (RPM)، ويُدار بمحرك كهربائي خاص.</p></div></article>
+
+    <!-- 4 Cutting tools -->
+    <article class="card"><div class="pic"><span class="num">4</span>
+      <svg viewBox="0 0 300 220">
+        <g><rect x="58" y="14" width="34" height="96" rx="3" fill="url(#gM)"/><rect x="58" y="110" width="34" height="90" fill="url(#gMv)"/><g stroke="#5d6a7c" stroke-width="4"><path d="M58 122l34-14M58 140l34-14M58 158l34-14M58 176l34-14M58 194l34-14"/></g><rect x="58" y="196" width="34" height="6" fill="#5d6a7c"/></g>
+        <g><rect x="134" y="14" width="30" height="96" rx="3" fill="url(#gM)"/><path d="M134 110h30v74l-15 24-15-24z" fill="url(#gMv)"/><g stroke="#5d6a7c" stroke-width="4"><path d="M134 128l30-16M134 148l30-16M134 168l30-16M136 186l26-14"/></g></g>
+        <g><rect x="206" y="14" width="34" height="96" rx="3" fill="url(#gM)"/><path d="M206 110h34v74a17 17 0 0 1-34 0z" fill="#ffc28f"/><g stroke="#c2620f" stroke-width="4"><path d="M206 128l34-14M206 146l34-14M206 164l34-14M208 184l30-14"/></g></g>
+        <g fill="#18b3a4"><rect x="58" y="60" width="34" height="8"/><rect x="134" y="60" width="30" height="8"/><rect x="206" y="60" width="34" height="8"/></g></svg></div>
+      <div class="body"><h3>أدوات القطع</h3><span class="enname">Cutting Tools</span>
+      <p>مثل سكينة التفريز (End Mill) والدريل وسكينة الرأس الكروي؛ هي اللي تزيل المعدن الزائد وتشكّل القطعة.</p></div></article>
+
+    <!-- 5 Worktable -->
+    <article class="card"><div class="pic"><span class="num">5</span>
+      <svg viewBox="0 0 300 220"><path d="M20 120l80-60h180l-80 60z" fill="url(#gMv)"/><path d="M20 120h180v34H20z" fill="#8a97a8"/><path d="M200 120l80-60v34l-80 60z" fill="#6f7c8e"/>
+        <g stroke="#55657c" stroke-width="8" stroke-linecap="square"><path d="M60 120l80-60M110 120l80-60M160 120l80-60"/></g>
+        <g fill="#3a4a62"><path d="M54 154v-22h14v-8h-14v22z" opacity="0"/><rect x="52" y="122" width="16" height="8"/><rect x="102" y="122" width="16" height="8"/><rect x="152" y="122" width="16" height="8"/></g>
+        <path d="M120 176h90M120 176l14-8M120 176l14 8" stroke="#e2463b" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <path d="M228 170l40-30M268 140l-16 2M268 140l-4 15" stroke="#1f9d55" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <text x="96" y="206" font-family="CairoL" font-weight="900" font-size="24" fill="#e2463b">X</text><text x="272" y="176" font-family="CairoL" font-weight="900" font-size="24" fill="#1f9d55">Y</text></svg></div>
+      <div class="body"><h3>طاولة العمل</h3><span class="enname">Worktable (T-slot Table)</span>
+      <p>سطح معدني فيه مجاري بشكل حرف T لتثبيت القطعة والملازم عليه، ويتحرك بالاتجاهين X و Y.</p></div></article>
+
+    <!-- 6 Servo motor -->
+    <article class="card"><div class="pic"><span class="num">6</span>
+      <svg viewBox="0 0 300 220"><rect x="36" y="74" width="34" height="72" rx="6" fill="#18212e"/>
+        <rect x="68" y="56" width="128" height="108" rx="8" fill="url(#gD)"/><g stroke="#4b5c75" stroke-width="5"><path d="M86 62v96M104 62v96M122 62v96M140 62v96M158 62v96M176 62v96"/></g>
+        <rect x="68" y="98" width="128" height="22" fill="url(#gO)"/>
+        <rect x="196" y="48" width="26" height="124" rx="3" fill="url(#gM)"/><rect x="222" y="98" width="56" height="24" rx="3" fill="url(#gMv)"/><rect x="250" y="96" width="14" height="6" fill="#55657c"/>
+        <path d="M44 146c0 40 40 50 80 54" stroke="#18212e" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <text x="132" y="115" font-family="CairoL" font-weight="900" font-size="16" fill="#fff" text-anchor="middle">SERVO</text>
+        <text x="53" y="68" font-family="CairoL" font-weight="700" font-size="13" fill="#52627a" text-anchor="middle">ENC</text></svg></div>
+      <div class="body"><h3>المحركات المؤازرة</h3><span class="enname">Servo / Stepper Motors</span>
+      <p>محرك لكل محور يحوّل إشارات وحدة التحكم إلى حركة دقيقة، ومعه مشفّر (Encoder) يرجّع معلومة الموقع للتحكم.</p></div></article>
+
+    <!-- 7 Ball screw -->
+    <article class="card"><div class="pic"><span class="num">7</span>
+      <svg viewBox="0 0 300 220"><rect x="16" y="98" width="268" height="24" fill="url(#thr)"/>
+        <rect x="10" y="80" width="30" height="60" rx="4" fill="url(#gD)"/><rect x="260" y="80" width="30" height="60" rx="4" fill="url(#gD)"/>
+        <rect x="118" y="62" width="20" height="96" rx="4" fill="#e8620a"/><rect x="136" y="78" width="62" height="64" rx="8" fill="url(#gO)"/>
+        <g fill="#fff"><circle cx="128" cy="74" r="4"/><circle cx="128" cy="146" r="4"/></g>
+        <g fill="#cfd8e6" stroke="#6b7889" stroke-width="2"><circle cx="150" cy="186" r="9"/><circle cx="172" cy="186" r="9"/><circle cx="194" cy="186" r="9"/><circle cx="216" cy="186" r="9"/></g>
+        <path d="M167 142v30" stroke="#52627a" stroke-width="2" stroke-dasharray="4 4"/>
+        <path d="M60 46h70M60 46l12-8M60 46l12 8M130 46l-12-8M130 46l-12 8" stroke="#ff7a1a" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M232 52a16 8 0 1 0 22 0" stroke="#18b3a4" stroke-width="5" fill="none"/><path d="M254 52l-2-12 10 8z" fill="#18b3a4"/></svg></div>
+      <div class="body"><h3>اللولب الكروي</h3><span class="enname">Ball Screw</span>
+      <p>عمود ملولب عليه صامولة فيها كرات فولاذية؛ يحوّل دوران المحرك إلى حركة خطية ناعمة ودقيقة جداً.</p></div></article>
+
+    <!-- 8 Linear guide -->
+    <article class="card"><div class="pic"><span class="num">8</span>
+      <svg viewBox="0 0 300 220"><path d="M14 142h272v34H14z" fill="url(#gMv)"/><path d="M14 142h272" stroke="#fff" stroke-width="3"/>
+        <g fill="#55657c"><circle cx="40" cy="159" r="7"/><circle cx="260" cy="159" r="7"/><circle cx="84" cy="159" r="7" opacity=".4"/><circle cx="216" cy="159" r="7" opacity=".4"/></g>
+        <path d="M94 74h112v76h-14v-12H108v12H94z" fill="url(#gO)"/><rect x="94" y="74" width="112" height="14" fill="#ffb07a"/>
+        <rect x="84" y="96" width="12" height="40" rx="3" fill="#18212e"/><rect x="204" y="96" width="12" height="40" rx="3" fill="#18212e"/>
+        <g fill="#c2620f"><circle cx="116" cy="81" r="5"/><circle cx="184" cy="81" r="5"/></g>
+        <path d="M100 44h100M100 44l14-9M100 44l14 9M200 44l-14-9M200 44l-14 9" stroke="#0e1a2b" stroke-width="5" fill="none" stroke-linecap="round"/></svg></div>
+      <div class="body"><h3>المجاري الخطية</h3><span class="enname">Linear Guides / Rails</span>
+      <p>سكك فولاذية تنزلق عليها عربات بسلاسة، تضمن حركة مستقيمة وثابتة للطاولة والرأس بدون اهتزاز أو ميلان.</p></div></article>
+
+    <!-- 9 Bed / frame -->
+    <article class="card"><div class="pic"><span class="num">9</span>
+      <svg viewBox="0 0 300 220"><path d="M30 92l60-40h190l-60 40z" fill="#7a8a9e"/><path d="M30 92h190v86H30z" fill="#56677f"/><path d="M220 92l60-40v86l-60 40z" fill="#3d4b60"/>
+        <g fill="#3d4b60"><rect x="44" y="104" width="44" height="62" rx="4"/><rect x="104" y="104" width="44" height="62" rx="4"/><rect x="164" y="104" width="44" height="62" rx="4"/></g>
+        <g stroke="#7a8a9e" stroke-width="5"><path d="M44 104l44 62M88 104l-44 62M104 104l44 62M148 104l-44 62M164 104l44 62M208 104l-44 62"/></g>
+        <g fill="url(#gM)"><rect x="56" y="62" width="160" height="10" transform="skewX(-50) translate(80 0)" opacity="0"/></g>
+        <g fill="#18212e"><rect x="40" y="178" width="20" height="18"/><rect x="190" y="178" width="20" height="18"/><rect x="258" y="152" width="16" height="16"/></g>
+        <g fill="url(#gM)"><path d="M96 64h134l-12 8H84z"/><path d="M116 80h134l-12 8H104z" opacity="0"/></g></svg></div>
+      <div class="body"><h3>القاعدة والهيكل</h3><span class="enname">Bed &amp; Frame</span>
+      <p>الجسم الثقيل للماكنة (غالباً من حديد الزهر) يحمل كل الأجزاء ويمتص الاهتزازات حتى تبقى الدقة عالية.</p></div></article>
+
+    <!-- 10 Coolant -->
+    <article class="card"><div class="pic"><span class="num">10</span>
+      <svg viewBox="0 0 300 220"><rect x="186" y="128" width="96" height="76" rx="8" fill="url(#gD)"/><rect x="194" y="160" width="80" height="36" rx="4" fill="url(#gW)"/>
+        <circle cx="262" cy="144" r="9" fill="#ff7a1a"/>
+        <g fill="#18b3a4" stroke="#0e8277" stroke-width="2"><circle cx="210" cy="118" r="11"/><circle cx="190" cy="100" r="11"/><circle cx="166" cy="86" r="11"/><circle cx="140" cy="78" r="11"/><circle cx="114" cy="76" r="11"/><circle cx="90" cy="80" r="11"/></g>
+        <path d="M78 80l-22 26 10 6 18-26z" fill="#0e8277"/>
+        <rect x="16" y="14" width="22" height="132" fill="url(#gMv)"/><g stroke="#6b7889" stroke-width="3"><path d="M16 110l22-10M16 124l22-10M16 138l22-10"/></g>
+        <g fill="#2fa8de"><path d="M54 120c-6 10 6 12 4 2z"/><path d="M44 134c-6 10 6 12 4 2z"/><path d="M58 146c-6 10 6 12 4 2z"/><path d="M42 156c-6 10 6 12 4 2z"/><path d="M60 168c-6 10 6 12 4 2z"/></g>
+        <g fill="#8a97a8"><path d="M50 196l10-12 6 10z"/><path d="M76 200l6-14 8 10z"/><path d="M24 196l8-10 4 12z"/></g></svg></div>
+      <div class="body"><h3>نظام التبريد</h3><span class="enname">Coolant System</span>
+      <p>مضخة وخزان وأنابيب ترش سائل التبريد على منطقة القطع لتبريد السكين وإزالة الرايش وإطالة عمر الأداة.</p></div></article>
+
+    <!-- 11 ATC -->
+    <article class="card"><div class="pic"><span class="num">11</span>
+      <svg viewBox="0 0 300 220"><circle cx="150" cy="112" r="96" fill="url(#gD)"/><circle cx="150" cy="112" r="40" fill="#55657c"/><circle cx="150" cy="112" r="14" fill="url(#gM)"/>
+        <g id="pk" fill="url(#gO)"></g>
+        <g fill="#cfd8e6" stroke="#6f7c8e" stroke-width="2">
+          <circle cx="150" cy="36" r="13"/><circle cx="198" cy="52" r="13"/><circle cx="224" cy="98" r="13"/><circle cx="218" cy="148" r="13"/><circle cx="180" cy="182" r="13"/><circle cx="120" cy="182" r="13"/><circle cx="82" cy="148" r="13"/><circle cx="76" cy="98" r="13"/><circle cx="102" cy="52" r="13"/></g>
+        <circle cx="150" cy="36" r="13" fill="url(#gO)"/>
+        <g fill="#3a4a62"><circle cx="150" cy="36" r="5"/><circle cx="198" cy="52" r="5"/><circle cx="224" cy="98" r="5"/><circle cx="218" cy="148" r="5"/><circle cx="180" cy="182" r="5"/><circle cx="120" cy="182" r="5"/><circle cx="82" cy="148" r="5"/><circle cx="76" cy="98" r="5"/><circle cx="102" cy="52" r="5"/></g>
+        <path d="M262 70a118 118 0 0 1 0 84" stroke="#ff7a1a" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M262 154l-12-4 14-10z" fill="#ff7a1a"/></svg></div>
+      <div class="body"><h3>مبدّل الأدوات الآلي</h3><span class="enname">Automatic Tool Changer (ATC)</span>
+      <p>مخزن دوّار يحمل عدة سكاكين، يبدّل الأداة تلقائياً حسب البرنامج خلال ثوانٍ بدون ما يوقف العمل.</p></div></article>
+
+    <!-- 12 Vise -->
+    <article class="card"><div class="pic"><span class="num">12</span>
+      <svg viewBox="0 0 300 220"><rect x="30" y="150" width="220" height="36" rx="4" fill="#2f6fb0"/><rect x="30" y="180" width="220" height="10" fill="#235a91"/>
+        <rect x="40" y="86" width="44" height="68" rx="4" fill="#2f6fb0"/><rect x="80" y="96" width="8" height="54" fill="url(#gM)"/>
+        <rect x="88" y="104" width="96" height="46" fill="url(#gO)"/>
+        <rect x="184" y="96" width="8" height="54" fill="url(#gM)"/><rect x="190" y="94" width="44" height="60" rx="4" fill="#3d82c7"/>
+        <rect x="234" y="160" width="40" height="14" fill="url(#gMv)"/><rect x="270" y="120" width="12" height="84" rx="6" fill="url(#gM)"/>
+        <path d="M110 70h52M110 70l10-8M110 70l10 8" stroke="#0e1a2b" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M136 92l0-12" stroke="#0e1a2b" stroke-width="0"/></svg></div>
+      <div class="body"><h3>أداة التثبيت (الملزمة)</h3><span class="enname">Vise / Fixture</span>
+      <p>تمسك القطعة الخام بقوة وثبات على الطاولة حتى لا تتحرك أو تهتز أثناء عملية القطع.</p></div></article>
+  </div>
+
+  <div class="lower">
+    <section class="panel">
+      <h2>كيف تشتغل الماكنة؟</h2>
+      <div class="steps">
+        <div class="step"><div class="ic"><svg viewBox="0 0 60 60"><rect x="6" y="8" width="48" height="34" rx="4" fill="none" stroke="#fff" stroke-width="4"/><path d="M22 52h16M30 42v10" stroke="#fff" stroke-width="4"/><path d="M16 34l10-16 8 10 6-6 6 12z" fill="#ff7a1a"/></svg></div>
+          <div class="st">التصميم <span class="en">CAD</span></div><div class="sd">رسم القطعة ثلاثي الأبعاد على الكمبيوتر</div></div>
+        <div class="arrow">←</div>
+        <div class="step"><div class="ic"><svg viewBox="0 0 60 60"><path d="M8 48c10-30 24 6 44-34" stroke="#ff7a1a" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="52" cy="14" r="5" fill="#fff"/><path d="M8 52h44" stroke="#fff" stroke-width="4"/></svg></div>
+          <div class="st">مسار القطع <span class="en">CAM</span></div><div class="sd">تحديد السكاكين والسرعات ومسار الحركة</div></div>
+        <div class="arrow">←</div>
+        <div class="step"><div class="ic"><svg viewBox="0 0 60 60"><rect x="8" y="6" width="44" height="48" rx="4" fill="none" stroke="#fff" stroke-width="4"/><path d="M16 18h22M16 28h28M16 38h16" stroke="#ff7a1a" stroke-width="5" stroke-linecap="round"/></svg></div>
+          <div class="st">البرنامج <span class="en">G-code</span></div><div class="sd">أوامر رقمية مثل G01 X50 Y20 تقرأها الماكنة</div></div>
+        <div class="arrow">←</div>
+        <div class="step"><div class="ic"><svg viewBox="0 0 60 60"><rect x="22" y="4" width="16" height="22" fill="#fff"/><path d="M26 26h8v16h-8z" fill="#cfd8e6"/><rect x="8" y="44" width="44" height="12" fill="#ff7a1a"/><path d="M14 40l-6-6M46 40l6-6M30 40v-2" stroke="#fff" stroke-width="3"/></svg></div>
+          <div class="st">التشغيل <span class="en">CNC</span></div><div class="sd">المحركات تحرّك السكين وتنتج القطعة النهائية</div></div>
+      </div>
+    </section>
+    <section class="uses">
+      <h2>وين تُستخدم؟</h2>
+      <div class="chips">
+        <span class="chip o">التفريز (Milling)</span><span class="chip o">الخراطة (Lathe)</span>
+        <span class="chip">القطع بالليزر</span><span class="chip">القطع بالبلازما</span><span class="chip">نقش الخشب</span>
+        <span class="chip">صناعة القوالب</span><span class="chip">قطع غيار السيارات</span><span class="chip">الطيران</span><span class="chip">الأجهزة الطبية</span>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <span><b>ماكنة CNC</b> — التحكم الرقمي بالحاسوب</span>
+  <span>الرسومات توضيحية مبسّطة لأجزاء ماكنة تفريز ثلاثية المحاور</span>
+</footer>
+</div>
+</body>
+</html>
