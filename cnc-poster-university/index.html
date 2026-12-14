@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How Does a CNC Machine Work? — University Poster (A1)</title>
+<style>
+@font-face{font-family:Inter;font-weight:400;src:url(fonts/inter-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:500;src:url(fonts/inter-latin-500-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:700;src:url(fonts/inter-latin-700-normal.woff2)}
+@font-face{font-family:Inter;font-weight:800;src:url(fonts/inter-latin-800-normal.woff2)}
+@font-face{font-family:Archivo;font-weight:700;src:url(fonts/archivo-latin-700-normal.woff2)}
+@font-face{font-family:Archivo;font-weight:800;src:url(fonts/archivo-latin-800-normal.woff2)}
+@font-face{font-family:Archivo;font-weight:900;src:url(fonts/archivo-latin-900-normal.woff2)}
+@font-face{font-family:Mono;font-weight:500;src:url(fonts/jetbrains-mono-latin-500-normal.woff2)}
+@font-face{font-family:Mono;font-weight:700;src:url(fonts/jetbrains-mono-latin-700-normal.woff2)}
+@page{size:594mm 841mm;margin:0}
+:root{--red:#d7262b;--ink:#15181d;--grey:#5a6270;--line:#d9dde3;--soft:#f4f5f7}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:2245px;height:3179px}
+body{font-family:Inter,sans-serif;color:var(--ink);background:#fff;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.poster{position:relative;width:2245px;height:3179px;display:flex;flex-direction:column}
+.topbar{height:22px;background:var(--red);flex-shrink:0}
+h1,h2,h3,.lbl{font-family:Archivo,sans-serif}
+
+/* header */
+header{padding:56px 110px 0;flex-shrink:0}
+.uni{display:flex;align-items:center;gap:40px;padding-bottom:40px;border-bottom:3px solid var(--ink)}
+.logo{width:170px;height:170px;border-radius:50%;border:4px dashed #9aa1ab;display:flex;align-items:center;justify-content:center;text-align:center;font-size:24px;font-weight:600;color:#9aa1ab;line-height:1.2;flex-shrink:0}
+.uni .names{flex:1}
+.ph{color:#8a919c;background:repeating-linear-gradient(90deg,#f2f3f5 0 16px,#ebedf0 16px 32px);border-radius:8px;padding:0 14px}
+.uname{font-family:Archivo;font-weight:900;font-size:58px;letter-spacing:.5px}
+.dept{font-size:34px;font-weight:500;color:var(--grey);margin-top:10px}
+.year{text-align:right;font-size:30px;font-weight:600;color:var(--grey)}
+.year b{display:block;font-family:Archivo;font-weight:900;font-size:46px;color:var(--red);letter-spacing:1px}
+.titlerow{padding:44px 0 0}
+h1{font-weight:900;font-size:150px;line-height:1;letter-spacing:-2px;text-transform:uppercase}
+h1 span{color:var(--red)}
+.subtitle{font-family:Archivo;font-weight:800;font-size:46px;letter-spacing:3px;text-transform:uppercase;margin-top:20px;color:var(--grey)}
+
+/* process */
+.process{display:flex;align-items:flex-start;gap:0;padding:56px 110px 0;flex-shrink:0}
+.pstep{flex:0 0 auto;width:380px}
+.pstep .lbl{white-space:nowrap;font-weight:800;font-size:31px;text-transform:uppercase;text-align:center;margin-bottom:16px;letter-spacing:.5px}
+.pstep .lbl i{font-style:normal;color:var(--red)}
+.pbox{height:250px;border:3px solid #2a2f37;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 10px 24px rgba(0,0,0,.12)}
+.pbox svg{display:block;width:100%;height:100%}
+.pstep p{font-size:25px;line-height:1.4;color:var(--grey);text-align:center;margin-top:14px;padding:0 8px}
+.parrow{flex:1;display:flex;justify-content:center;padding-top:150px}
+.parrow svg{width:74px;height:48px}
+.gcode{font-family:Mono;font-weight:500;font-size:20px;line-height:1.32;padding:14px 22px;color:#1d2229;background:#fbfbfc;height:100%;white-space:pre}
+.gcode .c{color:var(--red);font-weight:700}
+
+/* stage */
+.stage{position:relative;flex:1;margin:40px 110px 0}
+.stage .mimg{position:absolute;left:470px;top:50px;width:1090px;height:1090px;object-fit:contain}
+.stage .phimg{position:absolute;display:flex;align-items:center;justify-content:center;color:#9aa1ab;font-size:30px;border:3px dashed #c5cad1;border-radius:20px}
+.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.callout{position:absolute;width:470px;display:flex;gap:24px;align-items:flex-start;background:#fff}
+.callout.r{flex-direction:row}
+.icon{width:110px;height:110px;flex-shrink:0;border:2.5px solid var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.06)}
+.icon svg{width:70px;height:70px;fill:none;stroke:var(--red);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.callout h3{font-weight:800;font-size:36px;text-transform:uppercase;letter-spacing:.3px;line-height:1.1}
+.callout p{font-size:26px;line-height:1.4;color:#3b414b;margin-top:8px}
+.finished{position:absolute;right:0;width:470px;text-align:center}
+.finished img{width:470px;height:300px;object-fit:contain;display:block}
+.finished .lbl{font-weight:900;font-size:44px;text-transform:uppercase;letter-spacing:1px;margin-top:-6px}
+.finished .lbl span{color:var(--red)}
+
+/* info */
+.info{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:36px;margin:30px 110px 0;flex-shrink:0}
+.ibox{background:var(--soft);border-radius:22px;padding:34px 38px;border-top:10px solid var(--red)}
+.ibox h2{font-weight:900;font-size:44px;text-transform:uppercase;margin-bottom:16px}
+.ibox p,.ibox li{font-size:27px;line-height:1.5;color:#2e343d}
+.ibox ul{list-style:none}
+.ibox li{padding-left:34px;position:relative;margin-bottom:6px}
+.ibox li::before{content:"";position:absolute;left:4px;top:15px;width:14px;height:14px;background:var(--red);transform:rotate(45deg)}
+.ibox b{color:var(--ink)}
+.axes{display:flex;gap:26px;align-items:center}
+.axes svg{width:190px;height:190px;flex-shrink:0}
+
+footer{margin-top:34px;background:var(--ink);color:#fff;padding:34px 110px 40px;display:grid;grid-template-columns:1fr 1fr auto;gap:50px;align-items:center;flex-shrink:0}
+footer .k{font-family:Archivo;font-weight:800;font-size:26px;letter-spacing:2px;text-transform:uppercase;color:#ff6b6f}
+footer .v{font-size:32px;font-weight:600;margin-top:6px;color:#cfd3d9}
+footer .v .ph{background:repeating-linear-gradient(90deg,#252a32 0 16px,#2c323b 16px 32px);color:#8a919c}
+footer .tag{font-family:Archivo;font-weight:900;font-size:40px;letter-spacing:2px}
+footer .tag span{color:#ff6b6f}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+  <!-- isometric machined bracket used in CAD/CAM screens -->
+  <symbol id="part" viewBox="0 0 220 140">
+    <path d="M20 70 110 25 200 70 110 115z" fill="#a9b0ba"/>
+    <path d="M20 70v22l90 45V115z" fill="#7d858f"/><path d="M200 70v22l-90 45V115z" fill="#5e6670"/>
+    <path d="M70 66 110 46 150 66 110 86z" fill="#6c747e"/><path d="M70 66v8l40 20v-8z" fill="#545b64"/>
+    <path d="M150 66v8l-40 20v-8z" fill="#3f454d" opacity=".0"/>
+    <ellipse cx="52" cy="72" rx="11" ry="6" fill="#4b525b"/><ellipse cx="168" cy="72" rx="11" ry="6" fill="#4b525b"/>
+    <ellipse cx="110" cy="38" rx="11" ry="6" fill="#4b525b"/><ellipse cx="110" cy="104" rx="11" ry="6" fill="#4b525b"/>
+    <ellipse cx="110" cy="66" rx="9" ry="5" fill="#3a4048"/>
+  </symbol>
+  <symbol id="win" viewBox="0 0 372 250">
+    <rect width="372" height="250" fill="#fff"/><rect width="372" height="22" fill="#e6e8eb"/>
+    <circle cx="14" cy="11" r="4.5" fill="#d7262b"/><circle cx="28" cy="11" r="4.5" fill="#f1b53b"/><circle cx="42" cy="11" r="4.5" fill="#43b25a"/>
+    <rect y="22" width="372" height="16" fill="#f3f4f6"/>
+    <g fill="#c8cdd3"><rect x="60" y="27" width="30" height="6" rx="2"/><rect x="96" y="27" width="30" height="6" rx="2"/><rect x="132" y="27" width="30" height="6" rx="2"/><rect x="168" y="27" width="30" height="6" rx="2"/></g>
+    <rect y="38" width="78" height="212" fill="#f6f7f8"/><path d="M78 38v212" stroke="#dde0e4"/>
+    <g fill="#b9bfc7"><rect x="8" y="50" width="52" height="5" rx="2"/><rect x="14" y="64" width="46" height="5" rx="2"/><rect x="14" y="78" width="40" height="5" rx="2"/><rect x="14" y="92" width="50" height="5" rx="2"/><rect x="8" y="106" width="56" height="5" rx="2"/><rect x="14" y="120" width="38" height="5" rx="2"/><rect x="14" y="134" width="46" height="5" rx="2"/><rect x="14" y="148" width="42" height="5" rx="2"/><rect x="8" y="162" width="52" height="5" rx="2"/><rect x="14" y="176" width="36" height="5" rx="2"/></g>
+    <g stroke="#eceef1"><path d="M78 80h294M78 130h294M78 180h294M78 230h294M140 38v212M210 38v212M280 38v212M350 38v212"/></g>
+  </symbol>
+</defs>
+</svg>
+
+<div class="poster">
+<div class="topbar"></div>
+<header>
+  <div class="uni">
+    <div class="logo">UNIVERSITY<br>LOGO</div>
+    <div class="names">
+      <div class="uname"><span class="ph">UNIVERSITY NAME</span></div>
+      <div class="dept">College of Engineering · <span class="ph">Department of Mechanical Engineering</span></div>
+    </div>
+    <div class="year">Academic Year<b><span class="ph" style="color:var(--red)">2026 – 2027</span></b></div>
+  </div>
+  <div class="titlerow">
+    <h1>How Does a <span>CNC Machine</span> Work?</h1>
+    <div class="subtitle">The CNC process: from digital command to finished part</div>
+  </div>
+</header>
+
+<section class="process">
+  <div class="pstep"><div class="lbl"><i>1.</i> CAD Model</div>
+    <div class="pbox"><svg viewBox="0 0 372 250"><use href="#win"/><use href="#part" x="104" y="62" width="250" height="160"/></svg></div>
+    <p>The part is designed as a 3D model on the computer.</p></div>
+  <div class="parrow"><svg viewBox="0 0 74 48"><path d="M0 16h44V0l30 24-30 24V32H0z" fill="#d7262b"/></svg></div>
+  <div class="pstep"><div class="lbl"><i>2.</i> CAM Program</div>
+    <div class="pbox"><svg viewBox="0 0 372 250"><use href="#win"/><use href="#part" x="104" y="72" width="250" height="160"/>
+      <g fill="none" stroke-width="2.2"><path d="M128 150 229 99 330 150 229 201z" stroke="#43b25a"/><path d="M140 150 229 106 318 150 229 194z" stroke="#f1b53b"/><path d="M152 150 229 112 306 150 229 188z" stroke="#e65b2c"/><path d="M190 147 229 128 268 147 229 166z" stroke="#2f7de1"/><path d="M200 147 229 133 258 147 229 161z" stroke="#2f7de1"/></g>
+      <rect x="222" y="48" width="14" height="40" fill="#6c747e"/><path d="M222 88h14l-7 24z" fill="#3f454d"/><path d="M229 112v24" stroke="#d7262b" stroke-width="2" stroke-dasharray="3 3"/></svg></div>
+    <p>Software creates the tool paths, speeds and feeds.</p></div>
+  <div class="parrow"><svg viewBox="0 0 74 48"><path d="M0 16h44V0l30 24-30 24V32H0z" fill="#d7262b"/></svg></div>
+  <div class="pstep"><div class="lbl"><i>3.</i> G-Code</div>
+    <div class="pbox"><div class="gcode"><span class="c">G90 G54 G17 G21</span>
+T01 M06
+S12000 M03
+G00 X0. Y0. Z100.
+G01 Z-5. F500
+G01 X50. Y0. F1000
+G02 X50. Y50. R25.
+<span class="c">M30</span></div></div>
+    <p>The program of coordinates and commands the machine reads.</p></div>
+  <div class="parrow"><svg viewBox="0 0 74 48"><path d="M0 16h44V0l30 24-30 24V32H0z" fill="#d7262b"/></svg></div>
+  <div class="pstep"><div class="lbl"><i>4.</i> Controller</div>
+    <div class="pbox" style="background:#e9ebee"><svg viewBox="0 0 372 250">
+      <rect x="16" y="14" width="340" height="222" rx="12" fill="#2b3038"/><rect x="16" y="14" width="340" height="222" rx="12" fill="none" stroke="#454b55" stroke-width="3"/>
+      <rect x="34" y="30" width="186" height="120" rx="4" fill="#0d1116"/>
+      <g font-family="Mono" font-size="11" fill="#7be08f"><text x="44" y="50">N10 G90 G54 G17</text><text x="44" y="66">N20 T01 M06</text><text x="44" y="82">N30 S12000 M03</text><text x="44" y="98" fill="#fff">N40 G01 Z-5. F500</text><text x="44" y="114">N50 X50. Y0.</text><text x="44" y="130">N60 G02 X50. Y50.</text></g>
+      <rect x="40" y="91" width="174" height="11" fill="#7be08f" opacity=".18"/>
+      <g fill="#cfd3d9"><rect x="236" y="30" width="24" height="17" rx="3"/><rect x="266" y="30" width="24" height="17" rx="3"/><rect x="296" y="30" width="24" height="17" rx="3"/><rect x="326" y="30" width="20" height="17" rx="3"/><rect x="236" y="53" width="24" height="17" rx="3"/><rect x="266" y="53" width="24" height="17" rx="3"/><rect x="296" y="53" width="24" height="17" rx="3"/><rect x="326" y="53" width="20" height="17" rx="3"/><rect x="236" y="76" width="24" height="17" rx="3"/><rect x="266" y="76" width="24" height="17" rx="3"/><rect x="296" y="76" width="24" height="17" rx="3"/><rect x="326" y="76" width="20" height="17" rx="3"/><rect x="236" y="99" width="24" height="17" rx="3"/><rect x="266" y="99" width="24" height="17" rx="3"/><rect x="296" y="99" width="24" height="17" rx="3"/><rect x="326" y="99" width="20" height="17" rx="3"/><rect x="236" y="122" width="24" height="17" rx="3"/><rect x="266" y="122" width="24" height="17" rx="3"/><rect x="296" y="122" width="24" height="17" rx="3"/><rect x="326" y="122" width="20" height="17" rx="3"/></g>
+      <g fill="#59606b"><rect x="34" y="164" width="26" height="16" rx="3"/><rect x="66" y="164" width="26" height="16" rx="3"/><rect x="98" y="164" width="26" height="16" rx="3"/><rect x="130" y="164" width="26" height="16" rx="3"/><rect x="162" y="164" width="26" height="16" rx="3"/><rect x="194" y="164" width="26" height="16" rx="3"/><rect x="34" y="190" width="26" height="16" rx="3"/><rect x="66" y="190" width="26" height="16" rx="3"/><rect x="98" y="190" width="26" height="16" rx="3"/><rect x="130" y="190" width="26" height="16" rx="3"/></g>
+      <circle cx="86" cy="215" r="0"/>
+      <circle cx="270" cy="190" r="28" fill="#c4c9d0"/><circle cx="270" cy="190" r="18" fill="#8d949e"/><circle cx="282" cy="180" r="4" fill="#2b3038"/>
+      <circle cx="326" cy="190" r="20" fill="#f1c232"/><circle cx="326" cy="190" r="14" fill="#d7262b"/>
+      <circle cx="205" cy="198" r="7" fill="#43b25a"/></svg></div>
+    <p>Reads the G-code and sends signals to motors &amp; spindle.</p></div>
+  <div class="parrow" style="flex-direction:column;align-items:center;gap:10px"><svg viewBox="0 0 74 48"><path d="M0 16h44V0l30 24-30 24V32H0z" fill="#d7262b"/></svg><div class="lbl" style="font-family:Archivo;font-weight:900;font-size:26px;color:var(--red);text-align:center;line-height:1.1">DATA<br>FLOW</div></div>
+</section>
+
+<section class="stage" id="stage">
+  <img class="mimg" id="mimg" src="img/machine_crop.jpg" alt="Cutaway render of a CNC milling machine">
+  <svg class="lines" id="lines"></svg>
+
+  <!-- left callouts -->
+  <div class="callout" style="left:0;top:20px" data-t="0.357,0.094">
+    <div class="icon"><svg viewBox="0 0 48 48"><rect x="8" y="14" width="24" height="22" rx="2"/><path d="M13 14v22M18 14v22M23 14v22"/><rect x="32" y="12" width="5" height="26"/><path d="M37 25h8"/><rect x="3" y="18" width="5" height="14"/></svg></div>
+    <div><h3>Servo Motors</h3><p>High-precision motors drive each axis, with encoders for position feedback.</p></div></div>
+  <div class="callout" style="left:0;top:300px" data-t="0.371,0.397">
+    <div class="icon"><svg viewBox="0 0 48 48"><path d="M4 30h40v8H4z"/><path d="M14 20h20v10H14z"/><path d="M4 14h40"/><path d="M8 11l3 6M14 11l3 6M20 11l3 6M26 11l3 6M32 11l3 6M38 11l3 6"/></svg></div>
+    <div><h3>Linear Axes</h3><p>Ball screws and linear guides move the tool along X, Y and Z with high accuracy.</p></div></div>
+  <div class="callout" style="left:0;top:600px" data-t="0.529,0.40">
+    <div class="icon"><svg viewBox="0 0 48 48"><rect x="15" y="4" width="18" height="14" rx="2"/><path d="M13 18h22l-3 14H16z"/><path d="M20 32h8l-2 6h-4z"/><path d="M24 38v6"/><path d="M8 22a18 6 0 0 0 32 0" stroke-dasharray="3 3"/></svg></div>
+    <div><h3>Spindle</h3><p>Holds and rotates the cutting tool at thousands of RPM.</p></div></div>
+  <div class="callout" style="left:0;top:860px" data-t="0.259,0.879">
+    <div class="icon"><svg viewBox="0 0 48 48"><path d="M6 20h36v14H6z"/><path d="M2 34h44v6H2z"/><path d="M12 20l6 14M24 20v14M36 20l-6 14"/></svg></div>
+    <div><h3>Machine Base</h3><p>A heavy cast-iron frame keeps the machine rigid and absorbs vibration.</p></div></div>
+
+  <!-- right callouts -->
+  <div class="callout r" style="right:0;top:20px" data-t="0.705,0.183">
+    <div class="icon"><svg viewBox="0 0 48 48"><rect x="12" y="12" width="24" height="24" rx="2"/><rect x="18" y="18" width="12" height="12"/><path d="M17 12V6M24 12V6M31 12V6M17 42v-6M24 42v-6M31 42v-6M12 17H6M12 24H6M12 31H6M42 17h-6M42 24h-6M42 31h-6"/></svg></div>
+    <div><h3>Controller</h3><p>Reads G-code and coordinates all motion and operations.</p></div></div>
+  <div class="callout r" style="right:0;top:260px" data-t="0.522,0.522">
+    <div class="icon"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="6"/><path d="M24 2v12M24 34v12M2 24h12M34 24h12"/></svg></div>
+    <div><h3>Cutting Tool</h3><p>End mills and drills remove material from the workpiece with precision.</p></div></div>
+  <div class="callout r" style="right:0;top:500px" data-t="0.571,0.616">
+    <div class="icon"><svg viewBox="0 0 48 48"><path d="M4 36h40v6H4z"/><path d="M8 20h8v16H8zM32 20h8v16h-8z"/><path d="M16 24h16v12H16z"/><path d="M40 28h6"/></svg></div>
+    <div><h3>Table &amp; Vise</h3><p>The T-slot table moves the clamped workpiece under the tool.</p></div></div>
+  <div class="finished" style="top:800px">
+    <img src="img/part_crop.jpg" alt="Finished machined aluminium part">
+    <div class="lbl">Finished <span>Part</span></div>
+  </div>
+</section>
+
+<section class="info">
+  <div class="ibox"><h2>What is CNC?</h2>
+    <p><b>CNC (Computer Numerical Control)</b> is a manufacturing method in which a computer controls the movement of machine tools. A digital design is converted into a program of numbered instructions (G-code) that drives motors along precise axes to cut metal, plastic or wood — automatically, accurately and repeatably.</p></div>
+  <div class="ibox"><h2>Machine Axes</h2>
+    <div class="axes">
+      <svg viewBox="0 0 120 120"><g stroke-width="5" stroke-linecap="round" fill="none"><path d="M40 80h66" stroke="#d7262b"/><path d="M40 80 12 106" stroke="#1f9d55"/><path d="M40 80V12" stroke="#2c6be0"/></g>
+        <path d="M112 80l-10-6v12z" fill="#d7262b"/><path d="M8 110l4-11 8 7z" fill="#1f9d55"/><path d="M40 6l-6 10h12z" fill="#2c6be0"/>
+        <g font-family="Archivo" font-weight="900" font-size="17"><text x="98" y="100" fill="#d7262b">X</text><text x="24" y="118" fill="#1f9d55">Y</text><text x="50" y="20" fill="#2c6be0">Z</text></g></svg>
+      <ul><li><b>X</b> — left / right</li><li><b>Y</b> — front / back</li><li><b>Z</b> — up / down</li><li>5-axis machines add two rotary axes (A, B or C).</li></ul>
+    </div></div>
+  <div class="ibox"><h2>Advantages</h2>
+    <ul><li>Accuracy up to about ±0.01 mm</li><li>Identical parts, every time</li><li>Runs automatically, 24/7</li><li>Complex shapes in fewer setups</li><li>Used in aerospace, automotive, medical and mould making</li></ul></div>
+</section>
+
+<footer>
+  <div><div class="k">Prepared by</div><div class="v"><span class="ph">Student Name 1 · Student Name 2 · Student Name 3</span></div></div>
+  <div><div class="k">Supervised by</div><div class="v"><span class="ph">Dr. Supervisor Name</span></div></div>
+  <div class="tag">CNC <span>·</span> MANUFACTURING</div>
+</footer>
+</div>
+
+<script>
+// draw leader lines from each callout to its target point on the machine image (t = fraction of image box)
+function drawLines(){
+  const st=document.getElementById('stage').getBoundingClientRect();
+  const im=document.getElementById('mimg').getBoundingClientRect();
+  const svg=document.getElementById('lines');let out='';
+  document.querySelectorAll('.callout').forEach(c=>{
+    const [fx,fy]=c.dataset.t.split(',').map(Number);
+    const r=c.getBoundingClientRect(), h=c.querySelector('h3').getBoundingClientRect();
+    const tx=im.left+fx*im.width-st.left, ty=im.top+fy*im.height-st.top;
+    const right=c.classList.contains('r');
+    const sx=(right? r.left-14 : r.right+14)-st.left, sy=h.top+h.height/2-st.top;
+    const ex=right? Math.min(sx-30,tx+0) : Math.max(sx+30,tx);
+    out+=`<path d="M${sx} ${sy} H${right?Math.max(tx+60,sx-260):Math.min(tx-60,sx+260)} L${tx} ${ty}" fill="none" stroke="#d7262b" stroke-width="3"/>`+
+         `<circle cx="${tx}" cy="${ty}" r="9" fill="#d7262b" stroke="#fff" stroke-width="3"/>`;
+  });
+  svg.innerHTML=out;
+}
+document.fonts.ready.then(()=>{const i=document.getElementById('mimg'); if(i.complete) drawLines(); else i.onload=drawLines;});
+</script>
+</body>
+</html>
