@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>باقة ما تذبل</title>
+<meta name="claude:search" content="An animated pixel-brick tulip bouquet for phones. Pink tulips assemble while love-themed code types itself below, then petals gather into a heart and a message in Iraqi Arabic appears. Tap to scatter petals, drag to turn the bouquet. Dark, warm, romantic digital flower gift.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@500&family=JetBrains+Mono&display=swap">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:#050302;overflow:hidden;font-family:Tajawal,sans-serif}
+#stage{position:relative;height:100%;display:grid;place-items:center}
+canvas{display:block;touch-action:none;cursor:grab}
+button{font:500 17px Tajawal,sans-serif;color:#ffe3dc;border:0;min-height:44px;cursor:pointer}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#gate{position:absolute;inset:0;width:100%;background:radial-gradient(circle at 50% 45%,#3a1712,#050302 65%);display:grid;place-content:center;justify-items:center;gap:22px;transition:opacity .7s}
+#gate svg{width:150px;animation:b 1.4s ease-in-out infinite}
+#gate b{font:400 34px Lalezar,Tajawal,sans-serif}
+#gate.off{opacity:0;pointer-events:none}
+@keyframes b{50%{transform:scale(1.09)}}
+nav{position:absolute;inset-inline:0;bottom:12px;display:flex;justify-content:center;gap:10px;opacity:0;pointer-events:none;transition:opacity .6s}
+nav.on{opacity:1;pointer-events:auto}
+nav button{background:#3a1a16;padding:0 20px;border-radius:22px}
+@media(prefers-reduced-motion:reduce){#gate svg{animation:none}}
+</style></head><body>
+<div id="stage">
+<canvas id="c" role="img" aria-label="باقة توليب وردية وحولها قلب من الورد، ومكتوب: أحبج. هاي الباقة ما تذبل أبداً، مثل حبي إلج"></canvas>
+<nav id="nav"><button id="again">عيدها من الأول</button><button id="mute">الموسيقى: شغالة</button></nav>
+<button id="gate"><svg viewBox="0 0 13 11" shape-rendering="crispEdges" fill="#ee5a70"><path d="M2 0h3v1h1v1h1V1h1V0h3v1h1v1h1v3h-1v1h-1v1h-1v1H9v1H8v1H7v1H6v-1H5V9H4V8H3V7H2V6H1V5H0V2h1V1h1z"/><path fill="#ffb6b4" d="M2 2h2v1H3v1H2z"/></svg><b>عندج هدية</b><span>دوسي على القلب حتى تفتحيها</span></button>
+</div>
+<audio id="au" src="music.mp3" preload="auto"></audio>
+<script src="bouquet.js"></script>
+</body></html>
